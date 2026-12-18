@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request a Quote | ApexPoly Global</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container nav-flex">
+      <a href="index.html" class="logo">APEX<span>POLY</span> GLOBAL</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products & Grades</a>
+        <a href="contact.html" class="active">Request Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <h1 class="section-title">Request a Quote / Submit Offer</h1>
+      <p class="section-subtitle">Looking to source raw materials or offer supply allocations? Fill out the trade inquiry form below and our team will respond within 24 business hours.</p>
+
+      <div class="form-grid">
+        <div class="card">
+          <!-- Replace action URL with your free Formspree or Web3Forms endpoint -->
+          <form action="https://formspree.io" method="POST">
+            <div class="form-group">
+              <label for="inquiryType">Inquiry Type</label>
+              <select id="inquiryType" name="inquiry_type" required>
+                <option value="Buy / Import Quote">I want to BUY / IMPORT materials</option>
+                <option value="Sell / Supply Offer">I want to SELL / OFFER materials</option>
+                <option value="Sample / TDS Request">Request TDS / COA / Sample</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="company">Company Name *</label>
+              <input type="text" id="company" name="company" placeholder="e.g., Global Packaging Ltd." required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Business Email *</label>
+              <input type="email" id="email" name="email" placeholder="procurement@company.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="product">Material / Grade Required *</label>
+              <input type="text" id="product" name="product" placeholder="e.g., HDPE Blow Molding 5502 or BOPP Film" required />
+            </div>
+
+            <div class="form-group">
+              <label for="details">Quantity (MT), Destination Port & Incoterms</label>
+              <textarea id="details" name="details" rows="4" placeholder="e.g., 2 x 40' FCL (50 MT), CIF Jebel Ali / Nhava Sheva, target shipment month..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Trade Inquiry</button>
+          </form>
+        </div>
+
+        <div>
+          <div class="card" style="margin-bottom: 20px;">
+            <h3>Trade Desk Contact</h3>
+            <p><strong>Email:</strong> trade@yourdomain.com</p>
+            <p><strong>Phone / WhatsApp:</strong> +91-00000-00000</p>
+            <p><strong>Operating Hours:</strong> Mon – Sat, 9:30 AM – 6:30 PM</p>
+          </div>
+
+          <div class="card">
+            <h3>Standard Documentation</h3>
+            <p>All export/import consignments are supported with Commercial Invoice, Packing List, Bill of Lading, Certificate of Origin (COO), and Batch COA.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 ApexPoly Global Pvt. Ltd. | Plastic & Packaging Raw Material Import & Export. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Auto-fills product field when user clicks "Inquire" from products.html
+    const params = new URLSearchParams(window.location.search);
+    const selectedProduct = params.get('product');
+    if (selectedProduct) {
+      document.getElementById('product').value = selectedProduct.replace(/-/g, ' ');
+    }
+  </script>
+
+</body>
+</html>
