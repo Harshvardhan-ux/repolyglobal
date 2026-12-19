@@ -1,32 +1,20 @@
-# RePoly Global — image sourcing and licence register
+# Image sourcing and licensing
 
-## Important status
-This first audit has 55 product records and 55 technically tailored material descriptions.
-Four Wikimedia Commons images have been individually identified and their licence pages checked.
-They are suitable only for the related material families noted in the register; they are not proof of
-the exact composition, grade, cleanliness or availability of any RePoly Global lot.
+Every product entry in `product_material_descriptions.csv` now has a populated image source, direct image URL, creator, licence, alt text and fit note. The site reads the CSV on a hosted web server; `catalogue-data.js` is a generated fallback for local previews that block `fetch()`.
 
-The remaining product-specific image searches are linked in `product_material_descriptions.csv`.
-Do not publish a search-result thumbnail as a licensed image. Open the original file page, verify the
-author and licence, record the direct file URL, and retain the attribution. A publicly visible image
-is not automatically reusable commercially.
+## Use and presentation
+The images are publicly accessible Wikimedia Commons files with per-file licences. The website hotlinks the unmodified photographs and links each one to its source/licence page. Attribution is repeated on product detail pages and in `image-credits.html`. The attribution register contains one record per unique image.
 
-## Verified image sources
+**Every image is labelled as a representative reference visual.** A broad family reference should not be presented as a specific lot photograph or as proof of exact polymer, resin code, grade, colour, contamination, food-contact status or current inventory. This matters especially for trade descriptions that can vary by supplier or region (for example, `LDPE Nylon`, `LDPE Logs`, `Diaper Rolls`, and OCC grade labels).
 
-- **Clean-HDPE-drum-flakes.jpg** — Soddaa; CC BY-SA 4.0. [File page](https://commons.wikimedia.org/wiki/File:Clean-HDPE-drum-flakes.jpg) | [Direct image](https://upload.wikimedia.org/wikipedia/commons/c/ca/Clean-HDPE-drum-flakes.jpg). Photograph depicts plastic regrind from a plastic recycling system; CC BY-SA 4.0 requires attribution, license link and share-alike for adaptations.
-- **FLAKES.jpg** — TOP PLASTIC; CC BY-SA 4.0. [File page](https://commons.wikimedia.org/wiki/File:FLAKES.jpg) | [Direct image](https://upload.wikimedia.org/wikipedia/commons/2/2b/FLAKES.jpg). File description identifies PET flakes; do not label as pure PET for a specific product lot without confirmation.
-- **Corrugated_cardboard_on_conveyor.jpg** — Streetsoda; CC0 1.0. [File page](https://commons.wikimedia.org/wiki/File:Corrugated_cardboard_on_conveyor.jpg) | [Direct image](https://upload.wikimedia.org/wikipedia/commons/a/a6/Corrugated_cardboard_on_conveyor.jpg). CC0 public-domain dedication; image shows corrugated cardboard on a conveyor, not a specific OCC grade.
-- **HDPE_55_Gallon_Drum_Bales.jpg** — ScrapManagement; CC BY-SA 4.0. [File page](https://commons.wikimedia.org/wiki/File:HDPE_55_Gallon_Drum_Bales.jpg) | [Direct image](https://upload.wikimedia.org/wikipedia/commons/9/9d/HDPE_55_Gallon_Drum_Bales.jpg). Photograph depicts baled HDPE drums for recycling; CC BY-SA 4.0 requires attribution, license link and share-alike for adaptations.
+## Licence summary
+- CC BY 2.0 / CC BY 3.0: attribution required; link the source and licence.
+- CC BY-SA 3.0 / 4.0: attribution plus share-alike conditions apply to adaptations; no image adaptation is made here.
+- CC0 1.0: public-domain dedication; attribution is included as a courtesy.
+- Free Art License: retain its terms if copying, distributing, or modifying the file.
+- U.S. federal government public-domain image: public domain in the United States; courtesy source credit is included.
 
-## Website usage rules
-- Use the image only for the material it actually depicts.
-- Keep the image credit and licence link visible in a site credits page or adjacent image caption.
-- CC BY-SA adaptations must be shared under the same or a compatible licence.
-- Do not imply the photographer endorses RePoly Global.
-- Avoid describing a representative image as a photograph of current stock.
-- Replace illustrative images with supplier/warehouse lot photographs whenever available.
+The authoritative licence is the individual Commons file page linked in the CSV and on each product detail page. Re-check those pages before changing how an image is modified or distributed.
 
-## Product technical disclaimer
-Product descriptions are general material explanations. Product names such as `LDPE Nylon`, `LDPE Logs`,
-`Diaper Rolls`, `OCC-11` and `OCC-12` can be trade-specific or ambiguous. Confirm polymer identity,
-construction, grade, source and buyer specification from a sample, test report or supplier documentation.
+## Image attribution register
+See `image_attribution_register.csv` and the public-facing `image-credits.html` page for source-level details. The register maps the same representative images to multiple related product rows where an exact open-licensed product photograph was not found.

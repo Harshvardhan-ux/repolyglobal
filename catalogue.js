@@ -1,2 +1,133 @@
-const products = [{"name": "BOPP Roll", "category": "films", "slug": "bopp-roll"}, {"name": "Butter Paper Roll", "category": "paper", "slug": "butter-paper-roll"}, {"name": "Blue Drum Bales", "category": "plastics", "slug": "blue-drum-bales"}, {"name": "Diaper Rolls", "category": "ppe", "slug": "diaper-rolls"}, {"name": "HDPE Bottle Cap Regrind", "category": "plastics", "slug": "hdpe-bottle-cap-regrind"}, {"name": "HDPE Injection Grade Regrind", "category": "plastics", "slug": "hdpe-injection-grade-regrind"}, {"name": "HDPE Regrind", "category": "plastics", "slug": "hdpe-regrind"}, {"name": "HDPE Repro", "category": "plastics", "slug": "hdpe-repro"}, {"name": "HDPE Resin", "category": "plastics", "slug": "hdpe-resin"}, {"name": "HDPE Roll", "category": "films", "slug": "hdpe-roll"}, {"name": "HDPE Roto Molding Regrind", "category": "plastics", "slug": "hdpe-roto-molding-regrind"}, {"name": "HIPS Regrind", "category": "plastics", "slug": "hips-regrind"}, {"name": "HIPS Repro Pellets", "category": "plastics", "slug": "hips-repro-pellets"}, {"name": "House Wrap", "category": "films", "slug": "house-wrap"}, {"name": "HDPE Pipe Regrind", "category": "plastics", "slug": "hdpe-pipe-regrind"}, {"name": "LDPE Film", "category": "films", "slug": "ldpe-film"}, {"name": "LDPE Film Bales", "category": "films", "slug": "ldpe-film-bales"}, {"name": "LDPE Film Roll", "category": "films", "slug": "ldpe-film-roll"}, {"name": "LDPE Logs", "category": "plastics", "slug": "ldpe-logs"}, {"name": "LDPE Lumps", "category": "plastics", "slug": "ldpe-lumps"}, {"name": "LDPE Metalized Roll", "category": "films", "slug": "ldpe-metalized-roll"}, {"name": "LDPE Nylon", "category": "plastics", "slug": "ldpe-nylon"}, {"name": "LDPE Purge", "category": "plastics", "slug": "ldpe-purge"}, {"name": "LDPE Repro", "category": "plastics", "slug": "ldpe-repro"}, {"name": "LDPE Resin", "category": "plastics", "slug": "ldpe-resin"}, {"name": "LLDPE Pond Liner", "category": "films", "slug": "lldpe-pond-liner"}, {"name": "Lumber Wrap in Bales", "category": "films", "slug": "lumber-wrap-in-bales"}, {"name": "Metallic Paper & Boards", "category": "paper", "slug": "metallic-paper-boards"}, {"name": "OCC-11", "category": "paper", "slug": "occ-11"}, {"name": "OCC-12", "category": "paper", "slug": "occ-12"}, {"name": "Paper Rolls", "category": "paper", "slug": "paper-rolls"}, {"name": "PC Regrind", "category": "plastics", "slug": "pc-regrind"}, {"name": "PET Regrind", "category": "plastics", "slug": "pet-regrind"}, {"name": "PET Washed Mixed Color Regrind", "category": "plastics", "slug": "pet-washed-mixed-color-regrind"}, {"name": "PET-G Rolls", "category": "films", "slug": "pet-g-rolls"}, {"name": "PP Bottle Cap Regrind", "category": "plastics", "slug": "pp-bottle-cap-regrind"}, {"name": "PP Lumber Wrap", "category": "films", "slug": "pp-lumber-wrap"}, {"name": "PP Non Woven Roll", "category": "films", "slug": "pp-non-woven-roll"}, {"name": "PP Pallets Regrind", "category": "plastics", "slug": "pp-pallets-regrind"}, {"name": "PP Repro", "category": "plastics", "slug": "pp-repro"}, {"name": "PP Resin", "category": "plastics", "slug": "pp-resin"}, {"name": "PP Roll", "category": "films", "slug": "pp-roll"}, {"name": "PP Woven Roll", "category": "films", "slug": "pp-woven-roll"}, {"name": "Printed BOPP Roll", "category": "films", "slug": "printed-bopp-roll"}, {"name": "PVC Pipe Regrind", "category": "plastics", "slug": "pvc-pipe-regrind"}, {"name": "PVC Sheet in Bales", "category": "plastics", "slug": "pvc-sheet-in-bales"}, {"name": "PVC Window Profile Regrind", "category": "plastics", "slug": "pvc-window-profile-regrind"}, {"name": "PVC Wire Regrind", "category": "plastics", "slug": "pvc-wire-regrind"}, {"name": "PP Gown Bales", "category": "ppe", "slug": "pp-gown-bales"}, {"name": "PP Super Sacks", "category": "films", "slug": "pp-super-sacks"}, {"name": "PVC Roll", "category": "films", "slug": "pvc-roll"}, {"name": "Rubber Scrap", "category": "ppe", "slug": "rubber-scrap"}, {"name": "Silicone Coated PET Film C2S", "category": "films", "slug": "silicone-coated-pet-film-c2s"}, {"name": "Stamping Foil Roll", "category": "films", "slug": "stamping-foil-roll"}, {"name": "Seat Belt Scrap", "category": "ppe", "slug": "seat-belt-scrap"}];
-const labels={plastics:"PLASTICS & POLYMERS",films:"FILMS & ROLLS",paper:"PAPER & FIBRE",ppe:"SPECIALTY / OTHER"};const images={plastics:"assets/hdpe-regrind.jpg",films:"assets/ldpe-film-bales.jpg",paper:"assets/occ-12-cardboard-bales.jpg",ppe:"assets/pet-regrind.jpg"};let category="all";const grid=document.getElementById("productGrid"),search=document.getElementById("productSearch"),count=document.getElementById("catalogCount"),empty=document.getElementById("noResults");function draw(){if(!grid)return;const q=(search?.value||new URLSearchParams(location.search).get("search")||"").toLowerCase();const list=products.filter(p=>(category==="all"||p.category===category)&&p.name.toLowerCase().includes(q));grid.innerHTML=list.map((p,i)=>`<article class="product-card"><a class="product-photo" href="${p.slug}.html"><img src="${images[p.category]}" alt="Representative ${labels[p.category].toLowerCase()} material" loading="lazy"><span class="product-tag">${labels[p.category]}</span></a><div class="product-info"><div class="product-meta">${String(i+1).padStart(2,"0")} / ${p.category.toUpperCase()}</div><h3><a href="${p.slug}.html">${p.name}</a></h3><p>View material details and send a product-specific buying or selling enquiry.</p><a class="product-link" href="${p.slug}.html">View product details <span>↗</span></a></div></article>`).join("");count.textContent=`${list.length} of ${products.length} products`;empty.hidden=list.length>0}document.querySelectorAll(".filter-button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter-button").forEach(x=>{x.classList.remove("active");x.setAttribute("aria-pressed","false")});b.classList.add("active");b.setAttribute("aria-pressed","true");category=b.dataset.filter;draw()}));search?.addEventListener("input",draw);const c=new URLSearchParams(location.search).get("category");if(c&&["plastics","films","paper","ppe"].includes(c)){category=c;document.querySelector(`[data-filter="${c}"]`)?.click()}draw();
+/* RePoly Global catalogue loader. The CSV is the source of truth on hosted sites. */
+(function () {
+  const fallback = Array.isArray(window.REPOLY_CATALOGUE_FALLBACK) ? window.REPOLY_CATALOGUE_FALLBACK : [];
+  const categoryLabels = {
+    plastics: 'PLASTICS & POLYMERS',
+    films: 'FILMS & ROLLS',
+    paper: 'PAPER & FIBRE',
+    ppe: 'SPECIALTY / OTHER'
+  };
+  const fallbackByCategory = {
+    plastics: 'assets/hdpe-regrind.jpg',
+    films: 'assets/ldpe-film-bales.jpg',
+    paper: 'assets/occ-12-cardboard-bales.jpg',
+    ppe: 'assets/material-pellets.jpg'
+  };
+
+  function parseCsv(text) {
+    const rows = [];
+    let row = [], field = '', quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i], next = text[i + 1];
+      if (ch === '"') {
+        if (quoted && next === '"') { field += '"'; i++; }
+        else quoted = !quoted;
+      } else if (ch === ',' && !quoted) {
+        row.push(field); field = '';
+      } else if ((ch === '\n' || ch === '\r') && !quoted) {
+        if (ch === '\r' && next === '\n') i++;
+        row.push(field); field = '';
+        if (row.some(v => v.trim() !== '')) rows.push(row);
+        row = [];
+      } else field += ch;
+    }
+    row.push(field);
+    if (row.some(v => v.trim() !== '')) rows.push(row);
+    if (!rows.length) return [];
+    const headers = rows.shift().map(h => h.replace(/^\uFEFF/, '').trim());
+    return rows.map(values => Object.fromEntries(headers.map((h, i) => [h, values[i] || ''])))
+      .filter(p => p.product_name && p.slug);
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+
+  async function getProducts() {
+    try {
+      const response = await fetch('product_material_descriptions.csv', { cache: 'no-cache' });
+      if (!response.ok) throw new Error('CSV request failed: ' + response.status);
+      const parsed = parseCsv(await response.text());
+      if (parsed.length === 55 && parsed.every(p => p.image_direct_url)) return parsed;
+    } catch (error) {
+      // file:// previews commonly block fetch; the companion JS file is generated from the same CSV.
+      console.info('Using the bundled catalogue fallback. On a hosted site the CSV will load directly.', error);
+    }
+    return fallback;
+  }
+
+  function setupImageFallback(scope) {
+    scope.querySelectorAll('img[data-fallback]').forEach(img => {
+      img.addEventListener('error', function () {
+        if (this.dataset.fallback && this.src !== new URL(this.dataset.fallback, location.href).href) {
+          this.src = this.dataset.fallback;
+          this.closest('.product-card, .product-detail-image')?.classList.add('image-fallback-active');
+        }
+      }, { once: true });
+    });
+  }
+
+  function render(products) {
+    const grid = document.getElementById('productGrid');
+    if (!grid) return;
+    const search = document.getElementById('productSearch');
+    const count = document.getElementById('catalogCount');
+    const empty = document.getElementById('noResults');
+    let activeCategory = 'all';
+
+    function draw() {
+      const term = (search?.value || new URLSearchParams(location.search).get('search') || '').trim().toLowerCase();
+      const matches = products.filter(p => (activeCategory === 'all' || p.category === activeCategory) &&
+        `${p.product_name} ${p.material_description || ''}`.toLowerCase().includes(term));
+      grid.innerHTML = matches.map((p, i) => {
+        const image = p.image_direct_url || fallbackByCategory[p.category] || fallbackByCategory.plastics;
+        const imageFallback = fallbackByCategory[p.category] || fallbackByCategory.plastics;
+        const label = categoryLabels[p.category] || 'MATERIALS';
+        return `<article class="product-card">
+          <a class="product-photo" href="${escapeHtml(p.slug)}.html" aria-label="View ${escapeHtml(p.product_name)} details">
+            <img src="${escapeHtml(image)}" data-fallback="${escapeHtml(imageFallback)}" alt="${escapeHtml(p.image_alt || ('Representative image for ' + p.product_name))}" loading="lazy" decoding="async">
+            <span class="product-tag">${escapeHtml(label)}</span>
+            <span class="photo-note">Representative visual</span>
+          </a>
+          <div class="product-info">
+            <div class="product-meta">${String(p.catalogue_number || i + 1).padStart(2, '0')} / ${escapeHtml(p.category || 'material').toUpperCase()}</div>
+            <h3><a href="${escapeHtml(p.slug)}.html">${escapeHtml(p.product_name)}</a></h3>
+            <p>${escapeHtml((p.material_description || 'View this material type and send a product-specific enquiry.').slice(0, 132))}${(p.material_description || '').length > 132 ? '…' : ''}</p>
+            <a href="${escapeHtml(p.slug)}.html" class="product-link">View material details <span>↗</span></a>
+          </div>
+        </article>`;
+      }).join('');
+      if (count) count.textContent = `${matches.length} of ${products.length} materials`;
+      if (empty) empty.hidden = matches.length !== 0;
+      setupImageFallback(grid);
+    }
+
+    document.querySelectorAll('.filter-button').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.filter-button').forEach(item => {
+          item.classList.remove('active'); item.setAttribute('aria-pressed', 'false');
+        });
+        button.classList.add('active'); button.setAttribute('aria-pressed', 'true');
+        activeCategory = button.dataset.filter || 'all'; draw();
+      });
+    });
+    search?.addEventListener('input', draw);
+    const category = new URLSearchParams(location.search).get('category');
+    if (category && ['plastics', 'films', 'paper', 'ppe'].includes(category)) {
+      activeCategory = category;
+      const filter = document.querySelector(`[data-filter="${category}"]`);
+      if (filter) {
+        document.querySelectorAll('.filter-button').forEach(item => {
+          item.classList.toggle('active', item === filter);
+          item.setAttribute('aria-pressed', String(item === filter));
+        });
+      }
+    }
+    draw();
+  }
+
+  getProducts().then(render).catch(error => {
+    console.error('Could not render RePoly Global product catalogue.', error);
+    render(fallback);
+  });
+})();

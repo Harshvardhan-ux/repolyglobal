@@ -1,0 +1,7 @@
+Products: 55
+Products with image_direct_url: 55
+Unique image sources used by products: 18
+Attribution register entries: 19
+Products with representative image note: 55
+CSV is loaded by both the homepage and products page; JavaScript fallback data is bundled for direct file previews.
+All catalogue cards use the CSV image URL and include local image fallback handling.
