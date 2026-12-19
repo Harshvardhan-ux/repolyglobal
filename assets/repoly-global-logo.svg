@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">RePoly Global emblem</title>
+  <desc id="desc">A forest-green globe and circular-arrow emblem surrounding the letters RP.</desc>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M126 43A59 59 0 0 0 25 62" stroke="#174633" stroke-width="10"/>
+    <path d="M24 62l1-25 21 13" stroke="#174633" stroke-width="10"/>
+    <path d="M34 119a59 59 0 0 0 101-18" stroke="#9ACB3B" stroke-width="10"/>
+    <path d="M135 101l-1 25-21-13" stroke="#9ACB3B" stroke-width="10"/>
+    <circle cx="80" cy="80" r="43" stroke="#DCE8D8" stroke-width="2.5"/>
+    <path d="M39 80h82M80 37c-13 12-20 27-20 43s7 31 20 43M80 37c13 12 20 27 20 43s-7 31-20 43" stroke="#B7C9B8" stroke-width="2"/>
+  </g>
+  <path d="M51 105V56h22c15 0 24 8 24 21 0 11-6 18-17 20l20 8H80L64 89v16H51Zm13-28h9c7 0 11-3 11-9s-4-9-11-9h-9v18Z" fill="#174633"/>
+</svg>
