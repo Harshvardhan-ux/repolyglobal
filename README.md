@@ -19,3 +19,7 @@ Upload the contents of this folder to the root of your GitHub Pages repository.
 - Category images are representative images, not verified images of each specific product.
 - Contact form uses `mailto:hello@repolyglobal.com`; confirm the mailbox is active or connect a form backend.
 - Warehouse address shown in footer: 480 Audley Blvd, Delta, BC V3M 5S4, Canada. Confirm occupancy/authorization before public launch.
+
+
+## Business clarity and responsive enhancements
+The homepage explains RePoly Global’s materials trading role, supplier-to-buyer matching and shipment coordination. It includes representative material photography, a practical FAQ, and clearer buying/selling requirements. Product detail pages include a specification checklist. Availability and transaction terms are always confirmed individually; no live inventory or shipment history is implied.

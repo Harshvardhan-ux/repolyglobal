@@ -123,3 +123,41 @@ h1 em{font-style:normal;color:var(--lime)}
 @media(max-width:1000px){.footer-main{grid-template-columns:1fr 1fr 1fr;row-gap:30px}.footer-location{grid-column:2}.footer-nav{grid-column:3}.back-top{grid-column:3;justify-self:start}}
 @media(max-width:680px){.catalog-toolbar{align-items:stretch;flex-direction:column;gap:10px}.catalog-search{max-width:none}.catalog-count{align-self:flex-end}.catalog-filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:8px;scrollbar-width:thin}.filter-button{white-space:nowrap}.product-grid{grid-template-columns:1fr 1fr}.product-photo{height:155px}.product-info p{min-height:0}.footer-main{grid-template-columns:1fr 1fr;gap:24px}.footer-brand{grid-column:1}.footer-main>p{grid-column:2}.footer-location{grid-column:1 / -1}.footer-nav{grid-column:1}.back-top{grid-column:2;grid-row:4;justify-self:end}}
 @media(max-width:390px){.product-grid{grid-template-columns:1fr}.product-photo{height:190px}.footer-main{grid-template-columns:1fr}.footer-brand,.footer-main>p,.footer-location,.footer-nav,.back-top{grid-column:1;grid-row:auto}.footer-main>p{margin:0}}
+
+
+/* Business clarity modules — editorial, grounded and responsive */
+.business-explainer{background:#edf2e9}
+.explainer-heading{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:end;margin-bottom:42px}
+.explainer-heading h2,.faq-layout h2,.business-principles h2,.product-guide-inner h2{font:600 clamp(32px,4vw,48px)/1.12 var(--font-display);letter-spacing:-.05em;margin:0}
+.explainer-heading h2 span,.faq-layout h2 span,.business-principles h2 span,.product-guide-inner h2 span{color:#84983e}
+.explainer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.explainer-card{background:#fff;border:1px solid #e1e8de;min-width:0}
+.explainer-card img{width:100%;height:210px;display:block;object-fit:cover}
+.explainer-card>div{padding:24px 24px 26px}
+.explainer-number{font-size:9px;letter-spacing:.15em;color:#829640;font-weight:700}
+.explainer-card h3,.principle-grid h3{font:700 19px var(--font-display);margin:13px 0 9px;letter-spacing:-.025em}
+.explainer-card p,.principle-grid p{font-size:12px;line-height:1.85;color:#6f7c73;margin:0}
+.explainer-footnote{font-size:10px;line-height:1.8;color:#7b887e;margin:20px 0 0}
+.faq-section{background:#f8f9f5}
+.faq-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
+.faq-intro{font-size:12px;line-height:1.85;color:#718078;max-width:340px;margin-top:22px}
+.faq-list details{border-bottom:1px solid #dce5d9;padding:19px 0}
+.faq-list details:first-child{border-top:1px solid #dce5d9}
+.faq-list summary{cursor:pointer;list-style:none;font:700 14px var(--font-display);padding-right:28px;position:relative}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary:after{content:'+';position:absolute;right:2px;top:-3px;font-size:21px;color:#84983e;font-weight:400}
+.faq-list details[open] summary:after{content:'−'}
+.faq-list details p{font-size:12px;line-height:1.9;color:#6f7c73;margin:13px 30px 2px 0;max-width:650px}
+.principle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.principle-grid article{background:#fff;border:1px solid #e0e7dd;padding:27px;min-height:190px}
+.principle-grid article>span{font-size:9px;letter-spacing:.14em;color:#879b43;font-weight:700}
+.service-boundaries .section-heading{margin-bottom:35px}
+.product-enquiry-guide{background:#edf2e9}
+.product-guide-inner{display:grid;grid-template-columns:1.1fr 1fr;gap:18px 60px;align-items:center}
+.product-guide-inner>div p:last-child{font-size:12px;line-height:1.85;color:#6f7c73;max-width:470px;margin:17px 0 0}
+.product-guide-inner ul{margin:0;padding-left:18px;font-size:12px;line-height:2.1;color:#5f7064}
+.product-guide-inner .button{justify-self:start;grid-column:2}
+/* Refined responsive behaviour */
+@media(max-width:900px){.explainer-heading,.faq-layout{grid-template-columns:1fr;gap:25px}.faq-intro{max-width:600px}.product-guide-inner{gap:20px 30px}}
+@media(max-width:680px){.announcement{padding:0 10px;justify-content:center;white-space:nowrap;overflow:hidden}.announcement a{display:none}.explainer-heading{display:block}.explainer-heading h2{margin-top:22px}.explainer-grid,.principle-grid{grid-template-columns:1fr}.explainer-card img{height:190px}.faq-layout{gap:32px}.faq-list summary{font-size:13px}.product-guide-inner{grid-template-columns:1fr;gap:18px}.product-guide-inner .button{grid-column:1}.product-guide-inner ul{padding-left:18px}.service-boundaries .section-heading{display:block}.service-boundaries .section-heading h2{margin:20px 0}.footer-location{overflow-wrap:anywhere}}
+@media(max-width:380px){.container{width:calc(100% - 32px)}.hero-actions{align-items:flex-start;flex-direction:column;gap:18px}.hero-art{transform:scale(.62);margin-left:-10%;margin-right:-10%}}
